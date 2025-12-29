@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dancing Cat 🎧🐱</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #8e6aa6;
+      font-family: system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .cat {
+      width: 220px;
+      transition: transform 0.3s ease;
+    }
+
+    .dancing {
+      animation: dance 0.6s infinite alternate ease-in-out;
+    }
+
+    @keyframes dance {
+      0% { transform: rotate(-6deg) translateY(0); }
+      100% { transform: rotate(6deg) translateY(-10px); }
+    }
+
+    .hint {
+      margin-top: 20px;
+      color: #fff;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="stage">
+    <img src="Cat animation.gif" alt="Dancing Cat" class="cat" id="cat" />
+    <div class="hint" id="hint">Click anywhere to start the music 🎶</div>
+  </div>
+
+  <audio id="music" src="tokyo_leat_eq.mp3" loop></audio>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const cat = document.getElementById('cat');
+    const music = document.getElementById('music');
+    const hint = document.getElementById('hint');
+
+    let playing = false;
+
+    stage.addEventListener('click', () => {
+      if (!playing) {
+        music.play();
+        cat.classList.add('dancing');
+        hint.textContent = 'Click again to pause ⏸️';
+      } else {
+        music.pause();
+        cat.classList.remove('dancing');
+        hint.textContent = 'Click to resume ▶️';
+      }
+      playing = !playing;
+    });
+  </script>
+</body>
+</html>
